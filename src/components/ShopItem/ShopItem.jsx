@@ -1,4 +1,7 @@
-const ShopItem = ({product, addToCart}) => {
+import { useState } from "react";
+
+const ShopItem = ({ product, addToCart }) => {
+  const [quantity, setQuantity] = useState(0);
 
   return (
     <div>
@@ -11,8 +14,31 @@ const ShopItem = ({product, addToCart}) => {
         <p>{product.rating.rate}</p>
         <p>{product.rating.count}</p>
       </div>
+
+      <div>
+        <input
+          type="number"
+          name="quantity"
+          id="quantity"
+          value={quantity}
+          onChange={(e) => setQuantity(Number(e.target.value))}
+          min="1"
+        />
+        <button onClick={() => setQuantity((p) => p + 1)}>+</button>
+        <button
+          onClick={() =>
+            setQuantity((p) => {
+              if (p > 0) return p - 1;
+              return p;
+            })
+          }
+        >
+          -
+        </button>
+      </div>
+      <button onClick={() => addToCart(product, quantity)}>Add to Cart</button>
     </div>
-  )
-}
+  );
+};
 
 export default ShopItem;
