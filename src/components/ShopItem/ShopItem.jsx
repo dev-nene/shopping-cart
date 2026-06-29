@@ -1,10 +1,11 @@
 import { useState } from "react";
+import styles from "./ShopItem.module.css"
 
 const ShopItem = ({ product, addToCart }) => {
   const [quantity, setQuantity] = useState(0);
 
   return (
-    <div>
+    <div className={styles.container}>
       <img src={product.image} alt="product image" />
       <h3>{product.title}</h3>
       <p>{product.category}</p>

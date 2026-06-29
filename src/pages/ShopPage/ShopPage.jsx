@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ShopItem from "../../components/ShopItem/ShopItem";
 import { useOutletContext } from "react-router";
+import styles from "./ShopPage.module.css";
 
 export default function ShopPage() {
   const [loading, setLoading] = useState(true);
@@ -34,9 +35,17 @@ export default function ShopPage() {
   return (
     <>
       <h2>Shop Page</h2>
-      {items.map((item) => {
-        return <ShopItem key={item.id} product={item} addToCart={addToCart} />;
-      })}
+      <div className={styles.shopItemContainer}>
+        {items.map((item) => {
+          return (
+            <ShopItem
+              key={item.id}
+              product={item}
+              addToCart={addToCart}
+            />
+          );
+        })}
+      </div>
     </>
   );
 }

@@ -20,10 +20,25 @@ function App() {
       });
     }
   }
+
+  function updateCartQuantity(id, newQuantity) {
+    setCart({
+      ...cart,
+      [id]: { ...cart[id], quantity: newQuantity },
+    });
+  }
+
+  function removeFromCart(id) {
+    const { [id]: removed, ...rest } = cart;
+    setCart(rest);
+  }
+
   return (
     <>
       <NavBar cart={cart} />
-      <Outlet context={{ addToCart, cart }} />
+      <Outlet
+        context={{ addToCart, cart, updateCartQuantity, removeFromCart }}
+      />
     </>
   );
 }
