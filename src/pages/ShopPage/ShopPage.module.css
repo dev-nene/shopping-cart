@@ -1,0 +1,8 @@
+.shopItemContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  padding: 2rem;
+  grid-template-rows: repeat(auto-fit, minmax(500px, 1fr));
+  background-color: #e4e4e4;
+  gap: 2rem;
+}

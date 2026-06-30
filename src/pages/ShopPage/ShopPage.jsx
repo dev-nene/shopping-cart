@@ -34,7 +34,6 @@ export default function ShopPage() {
 
   return (
     <>
-      <h2>Shop Page</h2>
       <div className={styles.shopItemContainer}>
         {items.map((item) => {
           return (
